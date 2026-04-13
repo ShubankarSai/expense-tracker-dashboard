@@ -120,30 +120,19 @@ function updateChart() {
   });
 }
 
-/* EXPORT JSON */
-function exportData() {
-  const dataStr = JSON.stringify(transactions, null, 2);
-  const blob = new Blob([dataStr], { type: "application/json" });
-
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "transactions.json";
-  a.click();
-}
-
-/* EXPORT CSV */
-function exportCSV() {
+/* EXPORT Excel */
+function exportExcel() {
   let csv = "Text,Amount,Category,Date\n";
 
   transactions.forEach(t => {
     csv += `${t.text},${t.amount},${t.category},${t.date}\n`;
   });
 
-  const blob = new Blob([csv], { type: "text/csv" });
+  const blob = new Blob([csv], { type: "application/vnd.ms-excel" });
 
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "transactions.csv";
+  a.download = "transactions.xls"; // Excel file
   a.click();
 }
 
