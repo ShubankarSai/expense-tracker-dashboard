@@ -17,11 +17,17 @@ function addTransaction(e) {
   const amount = +document.getElementById("amount").value;
   const category = document.getElementById("category").value;
   const date = document.getElementById("date").value;
+  const incomeCategories = ["Salary", "Freelance", "Business"];
+  const isIncome = incomeCategories.includes(category);
+
+  const finalAmount = isIncome 
+  ? Math.abs(amount)   // make positive
+  : -Math.abs(amount); // make negative
 
   const transaction = {
     id: Date.now(),
     text,
-    amount,
+    amount: finalAmount,
     category,
     date
   };
